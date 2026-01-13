@@ -6,8 +6,12 @@
     "uxreplay": "dist/index.js"
   },
   "scripts": {
-    "build": "echo \"TBD\"",
-    "dev": "echo \"TBD\"",
-    "typecheck": "echo \"TBD\""
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "dev": "bun --watch src/index.ts",
+    "typecheck": "bunx tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "mri": "^1.2.0",
+    "smol-toml": "^1.2.1"
   }
 }
