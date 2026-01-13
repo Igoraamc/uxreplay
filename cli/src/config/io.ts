@@ -7,6 +7,7 @@ import {
   DEFAULT_ARTIFACTS_DIR,
   DEFAULT_MODEL,
   DEFAULT_RUNNER_RUNTIME,
+  createDefaultConfig,
   type Config,
   type SetupConfig
 } from "./schema";
@@ -30,15 +31,24 @@ export async function writeConfig(setup: SetupConfig) {
   return targetPath;
 }
 
+export type ConfigSource = "project" | "user" | "default";
+
 export async function loadConfig(): Promise<Config | null> {
+  const loaded = await loadConfigWithSource();
+  return loaded ? loaded.config : null;
+}
+
+export async function loadConfigWithSource(): Promise<
+  { config: Config; source: ConfigSource } | null
+> {
   const projectPath = projectConfigPath();
   if (existsSync(projectPath)) {
-    return parseConfig(projectPath);
+    return { config: await parseConfig(projectPath), source: "project" };
   }
 
   const userPath = userConfigPath();
   if (existsSync(userPath)) {
-    return parseConfig(userPath);
+    return { config: await parseConfig(userPath), source: "user" };
   }
 
   return null;
@@ -48,12 +58,14 @@ export async function parseConfig(configPath: string): Promise<Config> {
   const raw = await readFile(configPath, "utf-8");
   const parsed = parse(raw) as Partial<Config>;
 
+  const defaults = createDefaultConfig();
+
   return {
-    provider: parsed.provider ?? "anthropic",
-    model: parsed.model ?? DEFAULT_MODEL,
-    api_key_env: parsed.api_key_env ?? DEFAULT_API_KEY_ENV,
-    artifacts_dir: parsed.artifacts_dir ?? DEFAULT_ARTIFACTS_DIR,
-    runner_runtime: parsed.runner_runtime ?? DEFAULT_RUNNER_RUNTIME
+    provider: parsed.provider ?? defaults.provider,
+    model: parsed.model ?? defaults.model,
+    api_key_env: parsed.api_key_env ?? defaults.api_key_env,
+    artifacts_dir: parsed.artifacts_dir ?? defaults.artifacts_dir,
+    runner_runtime: parsed.runner_runtime ?? defaults.runner_runtime
   };
 }
 
