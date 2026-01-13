@@ -1,0 +1,43 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "uxreplay",
+    },
+    "cli": {
+      "name": "@igoraamc/uxreplay",
+      "version": "0.0.0",
+      "bin": {
+        "uxreplay": "dist/index.js",
+      },
+    },
+    "packages/core": {
+      "name": "@igoraamc/uxreplay-core",
+      "version": "0.0.0",
+    },
+    "packages/provider-anthropic": {
+      "name": "@igoraamc/uxreplay-provider-anthropic",
+      "version": "0.0.0",
+    },
+    "runner": {
+      "name": "@igoraamc/uxreplay-runner",
+      "version": "0.0.0",
+    },
+    "services/api": {
+      "name": "@igoraamc/uxreplay-api",
+      "version": "0.0.0",
+    },
+  },
+  "packages": {
+    "@igoraamc/uxreplay": ["@igoraamc/uxreplay@workspace:cli"],
+
+    "@igoraamc/uxreplay-api": ["@igoraamc/uxreplay-api@workspace:services/api"],
+
+    "@igoraamc/uxreplay-core": ["@igoraamc/uxreplay-core@workspace:packages/core"],
+
+    "@igoraamc/uxreplay-provider-anthropic": ["@igoraamc/uxreplay-provider-anthropic@workspace:packages/provider-anthropic"],
+
+    "@igoraamc/uxreplay-runner": ["@igoraamc/uxreplay-runner@workspace:runner"],
+  }
+}

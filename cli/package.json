@@ -1,0 +1,13 @@
+{
+  "name": "@igoraamc/uxreplay",
+  "version": "0.0.0",
+  "type": "module",
+  "bin": {
+    "uxreplay": "dist/index.js"
+  },
+  "scripts": {
+    "build": "echo \"TBD\"",
+    "dev": "echo \"TBD\"",
+    "typecheck": "echo \"TBD\""
+  }
+}

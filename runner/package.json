@@ -1,0 +1,10 @@
+{
+  "name": "@igoraamc/uxreplay-runner",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "echo \"TBD\"",
+    "dev": "echo \"TBD\"",
+    "typecheck": "echo \"TBD\""
+  }
+}

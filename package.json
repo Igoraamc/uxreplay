@@ -1,0 +1,14 @@
+{
+  "name": "uxreplay",
+  "private": true,
+  "workspaces": [
+    "cli",
+    "runner",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "typecheck": "echo \"TBD\"",
+    "fmt": "echo \"TBD\""
+  }
+}
