@@ -8,9 +8,10 @@
   "scripts": {
     "build": "bun build src/index.ts --outdir dist --target bun",
     "dev": "bun --watch src/index.ts",
-    "typecheck": "bunx tsc -p tsconfig.json"
+    "typecheck": "bunx tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@igoraamc/uxreplay-core": "workspace:*",
     "mri": "^1.2.0",
     "smol-toml": "^1.2.1"
   }

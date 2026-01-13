@@ -1,8 +1,12 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "rootDir": "src",
-    "outDir": "dist"
+    "rootDir": "..",
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@igoraamc/uxreplay-core": ["../packages/core/src/index.ts"]
+    }
   },
-  "include": ["src"]
+  "include": ["src", "../packages/core/src"]
 }
